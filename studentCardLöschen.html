@@ -35,7 +35,7 @@
 
       function initStudents() {
         loadFromLocalstorage();
-        stutents.forEach((stutent) => {
+        students.forEach((stutent) => {
           appendStudent(stutent);
         });
       }
@@ -44,22 +44,22 @@
 
       function loadFromLocalstorage() {
         const stutentformLocalstorage = JSON.parse(
-          localStorage.getItem("stutents"),
+          localStorage.getItem("student"),
         );
         if (stutentformLocalstorage !== null) {
-          stutents = stutentformLocalstorage;
+          students = stutentformLocalstorage;
         }
       }
 
       //TODO 3: Students in localstorage speichern
       function savetolocalstorage() {
-        localStorage.setItem("students", JSON.stringify(students));
+        localStorage.setItem("student", JSON.stringify(students));
       }
       //TODO 7: Students löschen function und in Localstorage speichern
 
       function deletestudent(id) {
         document.getElementById(id).remove();
-        stutents = students.filter((stutent) => {
+        students = students.filter((student) => {
           return student.id !== id;
         });
         savetolocalstorage();
@@ -86,7 +86,7 @@
 
         students.push(student);
         savetolocalstorage();
-        console.log(stutent);
+        console.log(student);
 
         // TODO 9: Student appenden.
         appendStudent(student);
