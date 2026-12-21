@@ -29,7 +29,7 @@
 
       // TODO 1: Student Array speichern
 
-      let stutents = [];
+      let students = [];
 
       //TODO 10: Init Methode zum Laden und anzeigen
 
@@ -53,14 +53,14 @@
 
       //TODO 3: Students in localstorage speichern
       function savetolocalstorage() {
-        localStorage.setItem("stutents", JSON.stringify(stutents));
+        localStorage.setItem("students", JSON.stringify(students));
       }
       //TODO 7: Students löschen function und in Localstorage speichern
 
       function deletestudent(id) {
         document.getElementById(id).remove();
-        stutents = stutents.filter((stutent) => {
-          return stutent.id !== id;
+        stutents = students.filter((stutent) => {
+          return student.id !== id;
         });
         savetolocalstorage();
       }
@@ -76,7 +76,7 @@
         const id = crypto.randomUUID();
 
         //TODO 2: In Array und Localstorage speichern
-        const stutent = {
+        const student = {
           //TODO 6: Id anpassen
           id: id,
           firstname: randomVorname,
@@ -84,32 +84,32 @@
           age: randomAlter,
         };
 
-        stutents.push(stutent);
+        students.push(student);
         savetolocalstorage();
         console.log(stutent);
 
         // TODO 9: Student appenden.
-        appendStudent(stutent);
+        appendStudent(student);
       }
 
       // TODO 8: Funktion zum appenden auslagern.
 
-      function appendStudent(stutent) {
+      function appendStudent(student) {
         const studentDiv = document.createElement("div");
         studentDiv.classList.add("student");
-        studentDiv.id = stutent.id;
+        studentDiv.id = student.id;
 
         const vornameParagraph = document.createElement("p");
         const nachnameParagraph = document.createElement("p");
         const alterParagraph = document.createElement("p");
 
         const vornamenText = document.createTextNode(
-          "Vorname: " + stutent.firstname,
+          "Vorname: " + student.firstname,
         );
         const nachnameText = document.createTextNode(
-          "Nachname: " + stutent.lastname,
+          "Nachname: " + student.lastname,
         );
-        const agerText = document.createTextNode("Alter: " + stutent.age);
+        const agerText = document.createTextNode("Alter: " + student.age);
 
         vornameParagraph.appendChild(vornamenText);
         nachnameParagraph.appendChild(nachnameText);
@@ -122,7 +122,7 @@
         //TODO 7: Löschen Button
         const deletebutton = document.createElement("button");
         const deletetext = document.createTextNode("Löschen");
-        deletebutton.setAttribute("onclick", `deletestudent('${stutent.id}')`);
+        deletebutton.setAttribute("onclick", `deletestudent('${student.id}')`);
 
         deletebutton.appendChild(deletetext);
         studentDiv.appendChild(deletebutton);
